@@ -5,10 +5,6 @@ using System.Runtime.InteropServices;
 
 namespace ReproductorMusical.Graficos
 {
-    /// <summary>
-    /// VERSIÓN BASE para que la aplicación funcione. La Persona B es responsable de este
-    /// lienzo: debe reemplazar DibujarLinea por DDA/Bresenham y añadir lo que necesite.
-    /// </summary>
     public sealed class LienzoFrameBuffer : ILienzo, IDisposable
     {
         private int[] _pixeles;
@@ -25,11 +21,14 @@ namespace ReproductorMusical.Graficos
             alto = Math.Max(1, alto);
             if (ancho == Ancho && alto == Alto) return;
 
+            var pixeles = new int[checked(ancho * alto)];
+            var bitmap = new Bitmap(ancho, alto, PixelFormat.Format32bppArgb);
+
+            _bitmap?.Dispose();
+            _pixeles = pixeles;
+            _bitmap = bitmap;
             Ancho = ancho;
             Alto = alto;
-            _pixeles = new int[ancho * alto];
-            _bitmap?.Dispose();
-            _bitmap = new Bitmap(ancho, alto, PixelFormat.Format32bppArgb);
         }
 
         public void Limpiar(Color color) => Array.Fill(_pixeles, color.ToArgb());
@@ -40,24 +39,38 @@ namespace ReproductorMusical.Graficos
             _pixeles[y * Ancho + x] = color.ToArgb();
         }
 
-        // TODO (Persona B): sustituir esta interpolación provisional por Bresenham/DDA.
         public void DibujarLinea(int x0, int y0, int x1, int y1, Color color)
-        {
-            int pasos = Math.Max(Math.Abs(x1 - x0), Math.Abs(y1 - y0));
-            for (int i = 0; i <= pasos; i++)
-            {
-                float t = pasos == 0 ? 0 : (float)i / pasos;
-                SetPixel((int)Math.Round(x0 + (x1 - x0) * t), (int)Math.Round(y0 + (y1 - y0) * t), color);
-            }
-        }
+            => DibujarLineaBresenham(x0, y0, x1, y1, color);
+
+        public void DibujarLineaDda(int x0, int y0, int x1, int y1, Color color)
+            => AlgoritmosRasterizacion.DibujarLineaDda(this, x0, y0, x1, y1, color);
+
+        public void DibujarLineaBresenham(int x0, int y0, int x1, int y1, Color color)
+            => AlgoritmosRasterizacion.DibujarLineaBresenham(this, x0, y0, x1, y1, color);
+
+        public void DibujarCirculoPuntoMedio(int centroX, int centroY, int radio, Color color)
+            => AlgoritmosRasterizacion.DibujarCirculoPuntoMedio(this, centroX, centroY, radio, color);
+
+        public void DibujarElipsePuntoMedio(int centroX, int centroY, int radioX, int radioY, Color color)
+            => AlgoritmosRasterizacion.DibujarElipsePuntoMedio(this, centroX, centroY, radioX, radioY, color);
 
         /// <summary>Copia los píxeles a un Bitmap para mostrarlo en pantalla.</summary>
         public Bitmap ObtenerImagen()
         {
             var datos = _bitmap.LockBits(new Rectangle(0, 0, Ancho, Alto),
                 ImageLockMode.WriteOnly, PixelFormat.Format32bppArgb);
-            Marshal.Copy(_pixeles, 0, datos.Scan0, _pixeles.Length);
-            _bitmap.UnlockBits(datos);
+            try
+            {
+                for (int y = 0; y < Alto; y++)
+                {
+                    Marshal.Copy(_pixeles, y * Ancho, IntPtr.Add(datos.Scan0, y * datos.Stride), Ancho);
+                }
+            }
+            finally
+            {
+                _bitmap.UnlockBits(datos);
+            }
+
             return _bitmap;
         }
 
