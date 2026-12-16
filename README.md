@@ -12,16 +12,22 @@ La primera compilación descarga NAudio desde NuGet (se necesita internet).
 ## Estructura
 | Carpeta | Contenido | Responsable |
 |---|---|---|
-| `Audio/` | Reproductor, captura, RMS, FFT (Hann), bandas | Persona A: Samuel |
-| `UI/` | Formulario, selector, colores, timer de renderizado | Persona A: Samuel |
-| `Efectos/` | Interfaz de efectos y forma de onda | Samuel, Brittany y Daniel |
-| `Graficos/` | Lienzo framebuffer y algoritmos de rasterización 2D | Persona B: Brittany |
+| `Audio/` | Reproductor, captura, RMS, FFT (Hann), bandas | Samuel |
+| `UI/` | Formulario, selector, colores, timer de renderizado | Samuel |
+| `Efectos/` | Interfaz y efectos visuales sincronizados con el audio | Equipo |
+| `Graficos/` | Lienzo framebuffer y algoritmos de rasterización 2D | Brittany |
+
+## Distribución del proyecto
+
+- **Samuel:** reproducción y captura de audio, análisis RMS/FFT, bandas de frecuencia e interfaz principal.
+- **Brittany:** framebuffer, primitivas de rasterización 2D, relleno y recorte, espectro de barras y efecto geométrico.
+- **Daniel:** curvas de Bézier y B-Spline, transformaciones 2D y 3D, modelos wireframe y mapeo de datos de audio.
 
 ## Ramas
 - `main`: versión estable.
-- `feature/audio-reproductor`: Persona A — Samuel.
-- `feature/2d-rasterization-primitives-task-02`: Persona B — Brittany.
-- `feature/curvas-transformaciones-3d`: Persona C — Daniel.
+- `feature/audio-reproductor`: trabajo de Samuel.
+- `feature/2d-rasterization-primitives-task-02`: trabajo de Brittany.
+- `feature/curvas-transformaciones-3d`: trabajo de Daniel.
 
 Cada uno trabaja en su rama y abre un Pull Request hacia `main`:
 
@@ -40,14 +46,7 @@ Cada uno trabaja en su rama y abre un Pull Request hacia `main`:
 
 `DatosAudio` entrega `Onda`, `Bandas` (32 valores 0..1), `Rms`, `Graves`, `Medios` y `Agudos`.
 
-## Pendiente
-**Persona B (implementado):** framebuffer, líneas DDA y Bresenham, y circunferencias y elipses por punto medio.
-
-**Persona B — Brittany (completado):** Flood Fill iterativo, Cohen-Sutherland, Sutherland-Hodgman, espectro de barras, efecto geométrico y recorte dinámico del área de visualización. El boton `Pruebas` valida los tres algoritmos matemáticos principales.
-
-**Persona C:** Bézier y B-Spline, transformaciones 2D con matrices homogéneas, transformaciones 3D y perspectiva, modelos wireframe y mapeo audio → tamaño, posición, orientación y color.
-
-## Parte de Persona B
+## Componentes de rasterización y efectos
 
 - `Graficos/AlgoritmosRasterizacion.cs` contiene los algoritmos de relleno y recorte, sin usar funciones graficas que generen directamente las figuras.
 - `Efectos/EfectoEspectroBarras.cs` transforma las 32 bandas de frecuencia en barras mediante `SetPixel` y lineas rasterizadas.
