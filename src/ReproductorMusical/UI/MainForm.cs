@@ -5,6 +5,7 @@ using System.Windows.Forms;
 using ReproductorMusical.Audio;
 using ReproductorMusical.Efectos;
 using ReproductorMusical.Graficos;
+using ReproductorMusical.Pruebas;
 
 namespace ReproductorMusical.UI
 {
@@ -13,12 +14,15 @@ namespace ReproductorMusical.UI
         private readonly ReproductorAudio _reproductor = new ReproductorAudio();
         private readonly AnalizadorAudio _analizador = new AnalizadorAudio();
         private readonly PaletaColores _colores = new PaletaColores();
+        private readonly ConfiguracionVisual _configuracion = new ConfiguracionVisual();
         private readonly LienzoFrameBuffer _lienzo = new LienzoFrameBuffer(1, 1);
         private readonly float[] _muestras = new float[AnalizadorAudio.TamanoFft];
 
         private readonly PanelLienzo _panel = new PanelLienzo { Dock = DockStyle.Fill };
         private readonly ComboBox _selector = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 180 };
         private readonly TrackBar _volumen = new TrackBar { Minimum = 0, Maximum = 100, Value = 80, TickStyle = TickStyle.None, Width = 130 };
+        private readonly TrackBar _recorte = new TrackBar { Minimum = 0, Maximum = 100, Value = 24, TickStyle = TickStyle.None, Width = 100 };
+        private readonly Label _recorteValor = new Label { AutoSize = true, Text = "24 px", Margin = new Padding(0, 8, 3, 0) };
         private readonly Label _estado = new Label { AutoSize = true, Text = "Sin archivo", Margin = new Padding(10, 8, 3, 0) };
         private readonly Timer _timer = new Timer { Interval = 16 }; // bucle de renderizado
 
@@ -43,6 +47,10 @@ namespace ReproductorMusical.UI
             barra.Controls.Add(Boton("Fondo", () => Elegir(ref _colores.Fondo)));
             barra.Controls.Add(Boton("Color 1", () => Elegir(ref _colores.Principal)));
             barra.Controls.Add(Boton("Color 2", () => Elegir(ref _colores.Secundario)));
+            barra.Controls.Add(Boton("Pruebas", EjecutarPruebas));
+            barra.Controls.Add(Etiqueta("Recorte"));
+            barra.Controls.Add(_recorte);
+            barra.Controls.Add(_recorteValor);
             barra.Controls.Add(_estado);
 
             Controls.Add(_panel);
@@ -54,6 +62,11 @@ namespace ReproductorMusical.UI
 
             _reproductor.Volumen = _volumen.Value / 100f;
             _volumen.ValueChanged += (s, e) => _reproductor.Volumen = _volumen.Value / 100f;
+            _recorte.ValueChanged += (s, e) =>
+            {
+                _configuracion.MargenRecorte = _recorte.Value;
+                _recorteValor.Text = _recorte.Value + " px";
+            };
             _reproductor.Error += ex => MostrarError("Error de audio", ex);
 
             _panel.Paint += Pintar;
@@ -101,6 +114,16 @@ namespace ReproductorMusical.UI
             }
         }
 
+        private void EjecutarPruebas()
+        {
+            MessageBox.Show(
+                this,
+                string.Join(Environment.NewLine, PruebasRasterizacion.Ejecutar()),
+                "Pruebas de rasterizacion",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+        }
+
         private void ActualizarEstado()
         {
             if (!_reproductor.HayArchivo) return;
@@ -116,7 +139,12 @@ namespace ReproductorMusical.UI
             DatosAudio datos = _analizador.Analizar(_muestras, _reproductor.FrecuenciaMuestreo);
 
             var efecto = (IEfectoVisual)_selector.SelectedItem;
-            efecto.Dibujar(_lienzo, datos, _colores, _reproductor.Posicion.TotalSeconds);
+            efecto.Dibujar(
+                _lienzo,
+                datos,
+                _colores,
+                _configuracion,
+                _reproductor.Posicion.TotalSeconds);
 
             e.Graphics.DrawImageUnscaled(_lienzo.ObtenerImagen(), 0, 0);
         }

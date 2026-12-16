@@ -9,7 +9,12 @@ namespace ReproductorMusical.Efectos
     {
         public string Nombre => "Forma de onda";
 
-        public void Dibujar(ILienzo lienzo, DatosAudio audio, PaletaColores colores, double tiempo)
+        public void Dibujar(
+            ILienzo lienzo,
+            DatosAudio audio,
+            PaletaColores colores,
+            ConfiguracionVisual configuracion,
+            double tiempo)
         {
             float[] onda = audio.Onda;
             if (lienzo.Ancho < 2 || onda.Length < 2) return;

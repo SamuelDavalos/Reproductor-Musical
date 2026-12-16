@@ -43,6 +43,14 @@ Cada uno trabaja en su rama y abre un Pull Request hacia `main`:
 ## Pendiente
 **Persona B (implementado):** framebuffer, líneas DDA y Bresenham, y circunferencias y elipses por punto medio.
 
-**Persona B (pendiente):** Flood Fill iterativo, Cohen-Sutherland, Sutherland-Hodgman, espectro de barras, efectos geométricos y recorte dinámico del área de visualización.
+**Persona B (completado por Daniel):** Flood Fill iterativo, Cohen-Sutherland, Sutherland-Hodgman, espectro de barras, efecto geométrico y recorte dinámico del área de visualización. El boton `Pruebas` valida los tres algoritmos matemáticos principales.
 
 **Persona C:** Bézier y B-Spline, transformaciones 2D con matrices homogéneas, transformaciones 3D y perspectiva, modelos wireframe y mapeo audio → tamaño, posición, orientación y color.
+
+## Parte de Persona B
+
+- `Graficos/AlgoritmosRasterizacion.cs` contiene los algoritmos de relleno y recorte, sin usar funciones graficas que generen directamente las figuras.
+- `Efectos/EfectoEspectroBarras.cs` transforma las 32 bandas de frecuencia en barras mediante `SetPixel` y lineas rasterizadas.
+- `Efectos/EfectoGeometrico.cs` muestra Flood Fill, Cohen-Sutherland y Sutherland-Hodgman en un efecto animado.
+- El control `Recorte` modifica el margen de la ventana de visualizacion y se aplica en cada cuadro.
+- El control `Pruebas` ejecuta validaciones de Flood Fill, recorte de lineas y recorte de poligonos.
