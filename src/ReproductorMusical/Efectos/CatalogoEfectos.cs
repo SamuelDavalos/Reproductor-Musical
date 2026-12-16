@@ -8,7 +8,8 @@ namespace ReproductorMusical.Efectos
         public static List<IEfectoVisual> Crear() => new List<IEfectoVisual>
         {
             new EfectoFormaOnda(),
-            // Persona B: new EfectoEspectroBarras(), new EfectoGeometrico(), ...
+            new EfectoEspectroBarras(),
+            new EfectoGeometrico(),
             // Persona C: new EfectoBezier(), new EfectoWireframe3D(), ...
         };
     }

@@ -39,6 +39,12 @@ namespace ReproductorMusical.Graficos
             _pixeles[y * Ancho + x] = color.ToArgb();
         }
 
+        public Color ObtenerPixel(int x, int y)
+        {
+            if (x < 0 || y < 0 || x >= Ancho || y >= Alto) return Color.Empty;
+            return Color.FromArgb(_pixeles[y * Ancho + x]);
+        }
+
         public void DibujarLinea(int x0, int y0, int x1, int y1, Color color)
             => DibujarLineaBresenham(x0, y0, x1, y1, color);
 

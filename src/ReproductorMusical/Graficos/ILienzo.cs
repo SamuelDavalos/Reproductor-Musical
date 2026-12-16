@@ -7,6 +7,7 @@ namespace ReproductorMusical.Graficos
     {
         int Ancho { get; }
         int Alto { get; }
+        Color ObtenerPixel(int x, int y);
         void SetPixel(int x, int y, Color color);
         void DibujarLinea(int x0, int y0, int x1, int y1, Color color);
         void DibujarLineaDda(int x0, int y0, int x1, int y1, Color color);
