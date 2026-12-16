@@ -2,7 +2,7 @@
 
 ## Alcance revisado
 
-La rama de Persona B ya tenia framebuffer, DDA, Bresenham, circunferencia y elipse por punto medio. La implementacion de Daniel completa los seis pendientes que aparecen en el README:
+La rama de Persona B ya tenia framebuffer, DDA, Bresenham, circunferencia y elipse por punto medio. La implementacion completa los seis pendientes que aparecen en el README. La distribucion del equipo es: Samuel en Persona A, Brittany en Persona B y Daniel en Persona C.
 
 | Requisito | Implementacion | Evidencia |
 |---|---|---|
