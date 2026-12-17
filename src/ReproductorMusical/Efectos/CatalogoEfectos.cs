@@ -10,7 +10,8 @@ namespace ReproductorMusical.Efectos
             new EfectoFormaOnda(),
             new EfectoEspectroBarras(),
             new EfectoGeometrico(),
-            // Persona C: new EfectoBezier(), new EfectoWireframe3D(), ...
+            new EfectoCurvas(),
+            new EfectoWireframe3D(),
         };
     }
 }
