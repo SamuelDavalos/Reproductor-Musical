@@ -14,20 +14,21 @@ La primera compilación descarga NAudio desde NuGet (se necesita internet).
 |---|---|---|
 | `Audio/` | Reproductor, captura, RMS, FFT (Hann), bandas | Samuel |
 | `UI/` | Formulario, selector, colores, timer de renderizado | Samuel |
-| `Efectos/` | Interfaz y efectos visuales sincronizados con el audio | Equipo |
-| `Graficos/` | Lienzo framebuffer y algoritmos de rasterización 2D | Brittany |
+| `Efectos/` | Interfaz, forma de onda y efectos visuales | Samuel y Daniel |
+| `Graficos/` | Lienzo framebuffer y algoritmos de rasterización 2D | Brittany y Daniel |
 
 ## Distribución del proyecto
 
 - **Samuel:** reproducción y captura de audio, análisis RMS/FFT, bandas de frecuencia e interfaz principal.
-- **Brittany:** framebuffer, primitivas de rasterización 2D, relleno y recorte, espectro de barras y efecto geométrico.
-- **Daniel:** curvas de Bézier y B-Spline, transformaciones 2D y 3D, modelos wireframe y mapeo de datos de audio.
+- **Brittany:** trabajo inicial de rasterización 2D: framebuffer, conversión a Bitmap, líneas DDA y Bresenham, y circunferencias y elipses por punto medio. Este trabajo se integró mediante el Pull Request #1.
+- **Daniel:** ampliación de la rasterización y los efectos: Flood Fill, Cohen-Sutherland, Sutherland-Hodgman, espectro de barras, efecto geométrico y recorte dinámico. Este trabajo se integró mediante el Pull Request #2.
 
 ## Ramas
 - `main`: versión estable.
 - `feature/audio-reproductor`: trabajo de Samuel.
-- `feature/2d-rasterization-primitives-task-02`: trabajo de Brittany.
-- `feature/curvas-transformaciones-3d`: trabajo de Daniel.
+- `feature/2d-rasterization-primitives-task-02`: trabajo inicial de Brittany, integrado en el Pull Request #1.
+- `feature/daniel-persona-b-pendientes`: ampliación realizada por Daniel, integrada en el Pull Request #2.
+- `feature/curvas-transformaciones-3d`: rama de trabajo prevista para curvas y transformaciones.
 
 Cada uno trabaja en su rama y abre un Pull Request hacia `main`:
 
@@ -48,8 +49,9 @@ Cada uno trabaja en su rama y abre un Pull Request hacia `main`:
 
 ## Componentes de rasterización y efectos
 
-- `Graficos/AlgoritmosRasterizacion.cs` contiene los algoritmos de relleno y recorte, sin usar funciones graficas que generen directamente las figuras.
-- `Efectos/EfectoEspectroBarras.cs` transforma las 32 bandas de frecuencia en barras mediante `SetPixel` y lineas rasterizadas.
+- La implementación inicial de `Graficos/LienzoFrameBuffer.cs` y las primitivas DDA, Bresenham, círculos y elipses corresponde al trabajo integrado desde el Pull Request #1.
+- `Graficos/AlgoritmosRasterizacion.cs` contiene las ampliaciones de relleno y recorte incorporadas en el Pull Request #2, sin usar funciones gráficas que generen directamente las figuras.
+- `Efectos/EfectoEspectroBarras.cs` transforma las 32 bandas de frecuencia en barras mediante `SetPixel` y líneas rasterizadas.
 - `Efectos/EfectoGeometrico.cs` muestra Flood Fill, Cohen-Sutherland y Sutherland-Hodgman en un efecto animado.
 - El control `Recorte` modifica el margen de la ventana de visualizacion y se aplica en cada cuadro.
 - El control `Pruebas` ejecuta validaciones de Flood Fill, recorte de lineas y recorte de poligonos.
