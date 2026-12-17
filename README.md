@@ -21,14 +21,14 @@ La primera compilación descarga NAudio desde NuGet (se necesita internet).
 
 - **Samuel:** reproducción y captura de audio, análisis RMS/FFT, bandas de frecuencia e interfaz principal.
 - **Brittany:** trabajo inicial de rasterización 2D: framebuffer, conversión a Bitmap, líneas DDA y Bresenham, y circunferencias y elipses por punto medio. Este trabajo se integró mediante el Pull Request #1.
-- **Daniel:** ampliación de la rasterización y los efectos: Flood Fill, Cohen-Sutherland, Sutherland-Hodgman, espectro de barras, efecto geométrico y recorte dinámico. Este trabajo se integró mediante el Pull Request #2.
+- **Daniel:** ampliación de la rasterización y los efectos: Flood Fill, Cohen-Sutherland, Sutherland-Hodgman, espectro de barras, efecto geométrico y recorte dinámico. También incorporó curvas Bézier, B-Spline, transformaciones 2D/3D y Wireframe con perspectiva.
 
 ## Ramas
 - `main`: versión estable.
 - `feature/audio-reproductor`: trabajo de Samuel.
 - `feature/2d-rasterization-primitives-task-02`: trabajo inicial de Brittany, integrado en el Pull Request #1.
 - `feature/daniel-persona-b-pendientes`: ampliación realizada por Daniel, integrada en el Pull Request #2.
-- `feature/curvas-transformaciones-3d`: rama de trabajo prevista para curvas y transformaciones.
+- `feature/curvas-transformaciones-3d-complete`: curvas, transformaciones 2D/3D y Wireframe con perspectiva.
 
 Cada uno trabaja en su rama y abre un Pull Request hacia `main`:
 
@@ -53,5 +53,8 @@ Cada uno trabaja en su rama y abre un Pull Request hacia `main`:
 - `Graficos/AlgoritmosRasterizacion.cs` contiene las ampliaciones de relleno y recorte incorporadas en el Pull Request #2, sin usar funciones gráficas que generen directamente las figuras.
 - `Efectos/EfectoEspectroBarras.cs` transforma las 32 bandas de frecuencia en barras mediante `SetPixel` y líneas rasterizadas.
 - `Efectos/EfectoGeometrico.cs` muestra Flood Fill, Cohen-Sutherland y Sutherland-Hodgman en un efecto animado.
+- `Graficos/CurvasParametricas.cs` calcula curvas Bézier mediante De Casteljau y B-Spline mediante De Boor.
+- `Graficos/TransformacionesGeometricas.cs` contiene matrices homogéneas 3x3 y 4x4, rotación, traslación, escalamiento y proyección perspectiva.
+- `Efectos/EfectoCurvas.cs` y `Efectos/EfectoWireframe3D.cs` visualizan las curvas y el modelo 3D mediante el framebuffer propio.
 - El control `Recorte` modifica el margen de la ventana de visualizacion y se aplica en cada cuadro.
-- El control `Pruebas` ejecuta validaciones de Flood Fill, recorte de lineas y recorte de poligonos.
+- El control `Pruebas` ejecuta validaciones de Flood Fill, recortes, curvas Bézier y B-Spline, matrices 2D/3D y perspectiva.

@@ -14,6 +14,7 @@ namespace ReproductorMusical.Pruebas
             resultado.Add(PruebaFloodFill() ? "Flood Fill: correcto" : "Flood Fill: error");
             resultado.Add(PruebaCohenSutherland() ? "Cohen-Sutherland: correcto" : "Cohen-Sutherland: error");
             resultado.Add(PruebaSutherlandHodgman() ? "Sutherland-Hodgman: correcto" : "Sutherland-Hodgman: error");
+            resultado.AddRange(PruebasGeometria.Ejecutar());
             return resultado;
         }
 
